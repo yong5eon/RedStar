@@ -14,16 +14,28 @@ from logging import (
 from pathlib import Path
 from runpy import run_path
 from struct import pack
-from sys import path
+from sys import (
+	path,
+	version_info,
+)
+from typing import Union
 from unittest import TestCase
 from unittest.mock import patch
 from yaml import safe_load
 from RedStar import (
+	Application,
 	Request,
 	RequestReader,
 	ResponseWriter,
 )
-from RedStar.Extensions import SpecificationsJSON
+from RedStar.Extensions import (
+	Specifications31,
+	Specifications32,
+	SpecificationsJSON,
+)
+
+if version_info >= (3, 10):
+	from openapi_spec_validator import validate_spec
 
 from test_server import running
 
@@ -40,6 +52,17 @@ def create_application():
 				run_name='__main__',
 			)
 			return server.call_args.args[2]
+
+
+def create_sample_application(
+	specification: Union[Specifications31, Specifications32],
+) -> Application:
+	with patch('sys.path', [str(SAMPLE.parent), *path]):
+		namespace = run_path(
+			str(SAMPLE / 'Sample.py'),
+			run_name='sample_application',
+		)
+	return namespace['create_application'](specification)
 
 
 class RequestRunnerForms(HTMLParser):
@@ -451,6 +474,13 @@ class SampleTests(TestCase):
 				self.assertEqual(status, 200, data)
 				self.assertEqual(loads(data)['extra'], {'id': 0})
 				self.assertEqual(self.call(address, 'GET', url)[0], 401)
+			status, headers, data = self.call(
+				address,
+				'GET',
+				'/api/auth/oauth2/authorizationcode/authorize?response_type=code&client_id=sample',
+			)
+			self.assertEqual(status, 200, data)
+			self.assertEqual(loads(data), {'code': '1'})
 			for flow, kind in (
 				('implicit', 'token'),
 				('authorizationcode', 'code'),
@@ -475,6 +505,36 @@ class SampleTests(TestCase):
 				)
 				self.assertEqual(status, 200, data)
 				self.assertEqual(loads(data)['access_token'], '1')
+		return
+
+	def test_openapi_documents_for_supported_generators(self):
+		for specification in (
+			Specifications31(),
+			Specifications32(),
+		):
+			with self.subTest(version=specification.version):
+				with running(create_sample_application(specification)) as address:
+					status, headers, data = self.call(address, 'GET', '/api/doc/json')
+					self.assertEqual(status, 200, data)
+					json_document = loads(data)
+
+					status, headers, data = self.call(address, 'GET', '/api/doc/yaml')
+					self.assertEqual(status, 200, data)
+					yaml_document = safe_load(data)
+					for document in (json_document, yaml_document):
+						self.assertEqual(document['openapi'], specification.version)
+						security = document['components']['securitySchemes']['OAuth2AuthorizationCode']
+						flow = security['flows']['authorizationCode']
+						self.assertEqual(
+							flow['authorizationUrl'],
+							'/api/auth/oauth2/authorizationcode/authorize',
+						)
+						self.assertEqual(
+							flow['tokenUrl'],
+							'/api/auth/oauth2/authorizationcode/token',
+						)
+						if version_info >= (3, 10):
+							validate_spec(document)
 		return
 
 	def test_stream_input_and_output_over_http(self):

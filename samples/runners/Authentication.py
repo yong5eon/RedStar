@@ -183,7 +183,10 @@ class RunAuthOAuth2AuthorizationCode(
 	name='RunAuth(oauth2/authorizationcode)',
 	auth=Auth(
 		GetSession(),
-		OAuth2AuthorizationCode('/api/auth/oauth2/authorizationcode/token'),
+		OAuth2AuthorizationCode(
+			'/api/auth/oauth2/authorizationcode/authorize',
+			'/api/auth/oauth2/authorizationcode/token',
+		),
 	),
 	summary='Authenticate sample credentials and return a session',
 	tags='Auth',
@@ -195,8 +198,8 @@ class RunAuthOAuth2AuthorizationCode(
 		return ResponseJSON(request.session)
 
 
-def token_query(
-	response_type,
+def oauth2_query(
+	response_type: str,
 ) -> QueryString:
 	return QueryString(
 		{
@@ -226,7 +229,7 @@ class ImplicitToken(
 	RequestRunner,
 	method='GET',
 	url='/api/auth/oauth2/implicit/token',
-	qs=token_query('token'),
+	qs=oauth2_query('token'),
 	tags='Auth',
 ):
 	def run(
@@ -236,11 +239,26 @@ class ImplicitToken(
 		return tokens()
 
 
+class AuthorizationCodeAuthorize(
+	RequestRunner,
+	method='GET',
+	url='/api/auth/oauth2/authorizationcode/authorize',
+	name='RunAuth(oauth2/authorizationcode/authorize)',
+	qs=oauth2_query('code'),
+	tags='Auth',
+):
+	def run(
+		self,
+		request: Request,
+	) -> ResponseJSON:
+		return ResponseJSON({'code': '1'})
+
+
 class AuthorizationCodeToken(
 	RequestRunner,
 	method='GET',
 	url='/api/auth/oauth2/authorizationcode/token',
-	qs=token_query('code'),
+	qs=oauth2_query('code'),
 	tags='Auth',
 ):
 	def run(

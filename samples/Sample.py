@@ -12,7 +12,10 @@ from logging import (
 from copy import copy
 from pathlib import Path
 from sys import path
-from typing import Optional
+from typing import (
+	Optional,
+	Union,
+)
 
 from RedStar import (
 	Application,
@@ -34,6 +37,7 @@ from RedStar.Extensions import (
 	Status,
 	Ping,
 	Metrics,
+	Specifications31,
 	Specifications32,
 	SpecificationsJSON,
 	SpecificationsYAML,
@@ -61,6 +65,7 @@ from samples.runners.Authentication import (
 	RunAuthOAuth2ClientCredentials,
 	RunAuthOAuth2AuthorizationCode,
 	ImplicitToken,
+	AuthorizationCodeAuthorize,
 	AuthorizationCodeToken,
 	PasswordToken,
 	ClientCredentialsToken,
@@ -225,8 +230,15 @@ class ReplaceWithPng(ExtensionRequestResponse):
 		return ResponseFile(self.file)
 
 
-def create_application() -> Application:
-	"""Configure the sample application with built-in extension instances."""
+def create_application(
+	specification: Optional[Union[Specifications31, Specifications32]] = None,
+) -> Application:
+	"""Configure the sample application with built-in extension instances.
+
+	The supplied specification generator configures both document formats.
+	"""
+	if specification is None:
+		specification = Specifications32()
 	resources = Path(__file__).resolve().parent / 'res'
 	app = Application(
 		exts=(
@@ -238,7 +250,7 @@ def create_application() -> Application:
 			SpecificationsJSON(
 				'/api/doc/json',
 				title='RedStar HTTP Sample',
-				specification=Specifications32(),
+				specification=specification,
 			),
 			Swagger(
 				'/swagger/json',
@@ -248,7 +260,7 @@ def create_application() -> Application:
 			SpecificationsYAML(
 				'/api/doc/yaml',
 				title='RedStar HTTP Sample',
-				specification=Specifications32(),
+				specification=specification,
 			),
 			Swagger(
 				'/swagger/yaml',
@@ -310,6 +322,7 @@ def create_application() -> Application:
 	app.add(RunAuthOAuth2ClientCredentials)
 	app.add(RunAuthOAuth2AuthorizationCode)
 	app.add(ImplicitToken)
+	app.add(AuthorizationCodeAuthorize)
 	app.add(AuthorizationCodeToken)
 	app.add(PasswordToken)
 	app.add(ClientCredentialsToken)

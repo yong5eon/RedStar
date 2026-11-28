@@ -103,6 +103,8 @@ curl.exe -H "Authorization: Bearer 1" http://127.0.0.1:8000/api/auth/http
 | clientCredentials | POST `/api/auth/oauth2/clientcredentials/token`, 폼 `client_id=sample&client_secret=example` | `/api/auth/oauth2/clientcredentials` |
 | authorizationCode | GET `/api/auth/oauth2/authorizationcode/token?response_type=code&client_id=sample` | `/api/auth/oauth2/authorizationcode` |
 
+authorizationCode의 OpenAPI `authorizationUrl`은 `/api/auth/oauth2/authorizationcode/authorize`이고, mock 요청은 GET `/api/auth/oauth2/authorizationcode/authorize?response_type=code&client_id=sample`이다. 이 endpoint는 고정 예제 코드 `1`을 반환한다. `tokenUrl`은 표의 기존 GET token 경로다. 이 흐름은 문서와 sample 동작을 위한 예시일 뿐 실제 OAuth 공급자, 사용자 인증, 동의 또는 redirect 처리를 제공하지 않는다.
+
 POST 토큰 요청은 `Content-Type: application/x-www-form-urlencoded`가 필요하다. 토큰 응답의 `access_token`, `refresh_token`은 모두 `1`이다. 인증 확인 경로는 `Authorization: Bearer 1`을 받는다.
 
 ### 스트림·SSE

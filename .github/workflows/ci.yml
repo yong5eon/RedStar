@@ -229,6 +229,12 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/installed"
           "$RUNNER_TEMP/installed/bin/python" -m pip install dist/*.whl
+      - name: Install OpenAPI validator for tests
+        if: matrix.python != '3.9'
+        run: |
+          "$RUNNER_TEMP/installed/bin/python" -m pip install -r tests/requirements.txt
+      - name: Check installed dependencies
+        run: |
           "$RUNNER_TEMP/installed/bin/python" -m pip check
       - name: Test installed package
         run: |
