@@ -44,6 +44,7 @@ flowchart LR
 - [Extensions and server adapters](./ExtensionsAndServers.en.md): built-in extensions, handler module loading, and Python/Gunicorn/Uvicorn
 - [Application lifecycle](./Lifecycle.en.md): application and extension startup/cleanup, and normal request/response hook scopes and order
 - [Error handling](./ErrorHandling.en.md): `Optional[Response]` error-hook contracts, exception propagation, and operational constraints
+- [WSGI and ASGI performance measurement](./Benchmark.en.md): measuring request processing without a server and interpreting results
 
 ## Further resources
 

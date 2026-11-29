@@ -54,6 +54,14 @@ Server('127.0.0.1', 8000, application).run()
 
 After starting the server, send a `GET /hello` request to receive `Hello, world!`. See the [detailed guide](./docs/README.en.md) for request validation, streaming responses, lifecycle hooks, and server configuration.
 
+## Performance measurement
+
+In one direct-call measurement without a server or sockets, the single static route took 2.97µs for Falcon, 12.33µs for Litestar, 20.56µs for RedStar, 26.22µs for FastAPI, and 31.76µs for Flask.
+
+![Direct-call performance comparison of RedStar and other frameworks](./docs/Benchmark.en.svg)
+
+These results do not represent actual server throughput, and WSGI and ASGI have different call paths and measurement overhead. See the [benchmark guide](./docs/Benchmark.en.md) for the full results and measurement conditions.
+
 ## Documentation and releases
 
 - [Detailed guide (English)](./docs/README.en.md)
