@@ -44,6 +44,7 @@ flowchart LR
 - [확장과 서버 어댑터](./ExtensionsAndServers.md): 기본 확장, handler 모듈 로딩, Python·Gunicorn·Uvicorn 선택
 - [애플리케이션 생명주기](./Lifecycle.md): application과 extension의 시작·정리, 정상 요청·응답 훅의 범위와 순서
 - [오류 처리](./ErrorHandling.md): 오류 훅의 `Optional[Response]` 계약, 예외 전파와 운영상 제약
+- [WSGI·ASGI 성능 측정](./Benchmark.md): 서버 없이 요청 처리 시간을 측정하는 방법과 결과 해석
 
 ## 추가 자료
 

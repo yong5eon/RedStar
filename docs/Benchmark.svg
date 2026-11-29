@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" role="img" aria-labelledby="title desc">
+  <title id="title">서버 없는 WSGI와 ASGI 요청 처리 비교</title>
+  <desc id="desc">단일 정적 라우트와 1,000개 라우트 중 마지막 경로의 요청당 시간을 비교합니다. 순수 WSGI와 ASGI는 라우팅이 없는 별도 기준입니다.</desc>
+  <rect width="1120" height="650" rx="20" fill="#f3f6fa"/>
+  <text x="40" y="52" font-family="sans-serif" font-size="26" font-weight="700" fill="#172b42">서버 없는 요청 처리 비교</text>
+  <text x="40" y="82" font-family="sans-serif" font-size="15" fill="#52667c">µs/요청 · 낮을수록 빠름 · 각 그래프의 축 범위가 다릅니다</text>
+  <rect x="25" y="105" width="520" height="400" rx="14" fill="#fff"/>
+  <rect x="575" y="105" width="520" height="400" rx="14" fill="#fff"/>
+  <text x="45" y="140" font-family="sans-serif" font-size="20" font-weight="700" fill="#172b42">정적 라우트 1개</text>
+  <text x="595" y="140" font-family="sans-serif" font-size="20" font-weight="700" fill="#172b42">1,000개 중 마지막 라우트</text>
+  <g stroke="#dce4ec" stroke-width="1">
+    <path d="M185 165V455 M260 165V455 M335 165V455 M410 165V455 M485 165V455"/>
+    <path d="M735 165V455 M801.67 165V455 M868.33 165V455 M935 165V455 M1001.67 165V455"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" fill="#263e56">
+    <text x="45" y="198">RedStar</text><text x="45" y="253">Flask</text><text x="45" y="308">Falcon</text><text x="45" y="363">FastAPI</text><text x="45" y="418">Litestar</text>
+    <text x="595" y="198">RedStar</text><text x="595" y="253">Flask</text><text x="595" y="308">Falcon</text><text x="595" y="363">FastAPI</text><text x="595" y="418">Litestar</text>
+  </g>
+  <g fill="#159b8b">
+    <rect x="185" y="180" width="154.2" height="24" rx="4"/><rect x="185" y="235" width="238.2" height="24" rx="4"/><rect x="185" y="290" width="22.28" height="24" rx="4"/>
+    <rect x="735" y="180" width="13.46" height="24" rx="4"/><rect x="735" y="235" width="21.21" height="24" rx="4"/><rect x="735" y="290" width="6.99" height="24" rx="4"/>
+  </g>
+  <g fill="#596bd3">
+    <rect x="185" y="345" width="196.65" height="24" rx="4"/><rect x="185" y="400" width="92.48" height="24" rx="4"/>
+    <rect x="735" y="345" width="277.45" height="24" rx="4"/><rect x="735" y="400" width="8.09" height="24" rx="4"/>
+  </g>
+  <g font-family="sans-serif" font-size="14" font-weight="700" fill="#263e56">
+    <text x="347" y="198">20.56</text><text x="431" y="253">31.76</text><text x="215" y="308">2.97</text><text x="390" y="363">26.22</text><text x="285" y="418">12.33</text>
+    <text x="756" y="198">20.19</text><text x="764" y="253">31.82</text><text x="750" y="308">10.48</text><text x="1020" y="363">416.18</text><text x="751" y="418">12.13</text>
+  </g>
+  <g font-family="sans-serif" font-size="12" fill="#65798c" text-anchor="middle">
+    <text x="185" y="478">0</text><text x="260" y="478">10</text><text x="335" y="478">20</text><text x="410" y="478">30</text><text x="485" y="478">40</text>
+    <text x="735" y="478">0</text><text x="801.67" y="478">100</text><text x="868.33" y="478">200</text><text x="935" y="478">300</text><text x="1001.67" y="478">400</text>
+  </g>
+  <rect x="25" y="520" width="1070" height="100" rx="14" fill="#fff"/>
+  <text x="45" y="552" font-family="sans-serif" font-size="17" font-weight="700" fill="#172b42">라우팅 없는 최소 기준</text>
+  <text x="45" y="586" font-family="sans-serif" font-size="16" fill="#263e56">순수 WSGI: <tspan font-weight="700">0.46 µs/요청</tspan></text>
+  <text x="315" y="586" font-family="sans-serif" font-size="16" fill="#263e56">순수 ASGI: <tspan font-weight="700">1.04 µs/요청</tspan></text>
+  <circle cx="665" cy="581" r="6" fill="#159b8b"/><text x="680" y="586" font-family="sans-serif" font-size="14" fill="#52667c">WSGI</text>
+  <circle cx="765" cy="581" r="6" fill="#596bd3"/><text x="780" y="586" font-family="sans-serif" font-size="14" fill="#52667c">ASGI</text>
+  <text x="865" y="586" font-family="sans-serif" font-size="13" fill="#52667c">서버·소켓 없음</text>
+</svg>
