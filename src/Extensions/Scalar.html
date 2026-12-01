@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} Scalar API Reference</title>
+  <meta name="description" content="{{description}}">
+  <style>
+    body { margin: 0; }
+    #loading, #error, noscript { display: block; margin: 16px 20px; font: 14px/1.6 system-ui, sans-serif; }
+    #error { color: #b00020; white-space: pre-wrap; }
+    #error a { margin-left: 8px; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <p id="loading" role="status">Loading Scalar API Reference.</p>
+  <div id="error" role="alert" hidden><span id="error-message"></span><a href="{{spec_url}}">View OpenAPI document</a></div>
+  <noscript>Enable JavaScript to use Scalar API Reference. <a href="{{spec_url}}">View OpenAPI document</a></noscript>
+  <div id="app" data-openapi-path="{{spec_url}}"></div>
+  <script type="module">
+    'use strict';
+    const loading = document.getElementById('loading');
+    const error = document.getElementById('error');
+    function fail(message) {
+      loading.hidden = true;
+      error.hidden = false;
+      document.getElementById('error-message').textContent = message;
+    }
+    try {
+      const { createApiReference } = await import(
+        'https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.69.2/esm.js'
+      );
+      createApiReference('#app', {
+        url: document.getElementById('app').dataset.openapiPath,
+        darkMode: false,
+        withDefaultFonts: false,
+        hideClientButton: true,
+        showDeveloperTools: 'never',
+        agent: { disabled: true }
+      });
+      loading.hidden = true;
+    } catch (failure) {
+      fail('Could not load Scalar API Reference. Check the CDN connection. (' + failure.message + ')');
+    }
+  </script>
+</body>
+</html>

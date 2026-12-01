@@ -11,6 +11,7 @@ from .Specifications import (
 	Specifications32,
 )
 from .Swagger import Swagger
+from .Scalar import Scalar
 from .File import File
 from .FileSystem import FileSystem
 
@@ -23,6 +24,7 @@ __all__ = (
 	'Specifications31',
 	'Specifications32',
 	'Swagger',
+	'Scalar',
 	'File',
 	'FileSystem',
 	'MetricsCollector',

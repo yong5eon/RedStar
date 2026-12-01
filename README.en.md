@@ -11,7 +11,7 @@ RedStar is a synchronous web framework for handling HTTP requests with ordinary 
 
 - Validation for path, query, header, and body inputs
 - JSON, text, and file responses; streaming, Server-Sent Events, and WebSocket
-- Extensions for status checks, metrics, OpenAPI, Swagger UI, and file serving
+- Extensions for status checks, metrics, OpenAPI, Swagger UI, Scalar, and file serving
 - Built-in Python server with optional Gunicorn and Uvicorn adapters
 
 ## Requirements and installation

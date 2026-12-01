@@ -47,6 +47,7 @@ from RedStar.Extensions import (
 	Specifications31,
 	Specifications32,
 	Swagger,
+	Scalar,
 )
 from RedStar.IO.Readers import (
 	JavaScriptObjectNotationContentReader,
@@ -408,6 +409,74 @@ class ExtensionTests(TestCase):
 		assert isinstance(response, Response)
 		assert isinstance(response.body, bytes)
 		self.assertIn(b'data-spec-url="/b"', response.body)
+		return
+
+	def test_scalar_json_yaml_routes_and_security(self):
+		for specification, spec_uri, content_type in (
+			(SpecificationsJSON('/scalar-json-spec'), '/scalar-json-spec', 'application/json'),
+			(SpecificationsYAML('/scalar-yaml-spec'), '/scalar-yaml-spec', 'application/yaml'),
+		):
+			with self.subTest(spec_uri=spec_uri):
+				scalar = Scalar(
+					'/scalar',
+					spec_uri=spec_uri,
+					title='<RedStar>',
+					description='</script>',
+				)
+				app = self.started(Application(exts=(
+					scalar,
+					specification,
+				)))
+				response = app(request('/scalar'))
+				assert isinstance(response, Response)
+				assert isinstance(response.body, bytes)
+				self.assertIn(('data-openapi-path="' + spec_uri + '"').encode(), response.body)
+				self.assertIn(b'&lt;RedStar&gt;', response.body)
+				self.assertIn(b'&lt;/script&gt;', response.body)
+				self.assertIn(b'@scalar/api-reference@1.69.2/esm.js', response.body)
+				self.assertIn(b'agent: { disabled: true }', response.body)
+				self.assertIn(b'role="alert" hidden', response.body)
+				self.assertIn(b'CDN', response.body)
+				self.assertEqual(response.header('Cache-Control'), 'no-store')
+				self.assertEqual(response.header('X-Content-Type-Options'), 'nosniff')
+				self.assertEqual(response.header('Referrer-Policy'), 'no-referrer')
+				policy = response.header('Content-Security-Policy')
+				assert isinstance(policy, str)
+				self.assertIn("connect-src 'self'", policy)
+				self.assertIn("frame-ancestors 'none'", policy)
+				self.assertIn('https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.69.2/', policy)
+				document = app(request(spec_uri))
+				assert isinstance(document, Response)
+				assert isinstance(document.body, bytes)
+				document_content_type = document.header('Content-Type')
+				assert isinstance(document_content_type, str)
+				self.assertTrue(document_content_type.startswith(content_type))
+				head = app(request('/scalar', method='HEAD'))
+				assert isinstance(head, Response)
+				self.assertEqual(head.status, 200)
+		return
+
+	def test_scalar_rejects_invalid_settings(self):
+		for settings in (
+			{'title': ''},
+			{'title': None},
+			{'description': None},
+		):
+			with self.subTest(settings=settings):
+				with self.assertRaises(ValueError):
+					Scalar('/scalar', spec_uri='/spec', **settings)
+		for uri in (
+			None,
+			'',
+			'spec.json',
+			'https://example.com/spec',
+			'//example.com/spec',
+			'/\\example.com/spec',
+			'/spec\n',
+		):
+			with self.subTest(uri=uri):
+				with self.assertRaises(ValueError):
+					Scalar('/scalar', spec_uri=uri)
 		return
 
 	def test_metrics_windows_and_unmatched_cardinality(self):

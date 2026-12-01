@@ -11,7 +11,7 @@ RedStar는 일반 Python 메서드로 HTTP 요청을 처리하는 동기식 웹 
 
 - 경로·쿼리·헤더·본문 입력 검증
 - JSON·텍스트·파일 응답, 스트리밍, Server-Sent Events와 WebSocket
-- 상태 확인, Metrics, OpenAPI·Swagger UI, 파일 제공 확장
+- 상태 확인, Metrics, OpenAPI·Swagger UI·Scalar, 파일 제공 확장
 - 기본 Python 서버와 선택형 Gunicorn·Uvicorn 어댑터
 
 ## 요구 사항 및 설치
