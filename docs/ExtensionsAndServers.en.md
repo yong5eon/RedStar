@@ -18,6 +18,7 @@ Pass an ordered sequence of extension instances through `Application(exts=(...))
 | `SpecificationsJSON` | Serve an OpenAPI JSON document from route declarations |
 | `SpecificationsYAML` | Serve the same OpenAPI document as YAML |
 | `Swagger` | Provide a UI for browsing the configured OpenAPI document |
+| `Scalar` | Provide a UI for browsing the configured OpenAPI document and testing APIs |
 | `File` | Respond with a configured file or resource |
 | `FileSystem` | Provide file-serving routes backed by a filesystem |
 
@@ -31,6 +32,7 @@ from RedStar.Extensions import (
   SpecificationsJSON,
   SpecificationsYAML,
   Swagger,
+  Scalar,
 )
 
 
@@ -40,10 +42,13 @@ application = Application(exts=(
   SpecificationsJSON('/api/doc/json', title='Example API'),
   SpecificationsYAML('/api/doc/yaml', title='Example API'),
   Swagger('/swagger', spec_uri='/api/doc/json'),
+  Scalar('/scalar', spec_uri='/api/doc/yaml'),
 ))
 ```
 
 `SpecificationsJSON` and `SpecificationsYAML` serve the same OpenAPI 3.1 document by default as `application/json` and `application/yaml`, respectively. `Swagger` fetches the document from `spec_uri`, so register one of the two extensions at that path. Replace existing `Specifications` uses with `SpecificationsJSON`, or use `SpecificationsYAML` when a YAML response is needed. The accuracy of the specification depends on handler `summary`, `description`, `tags`, input content, and response definitions. Consider whether access to status, metrics, and documentation endpoints should be restricted in production.
+
+`Scalar` also accepts a same-origin `spec_uri` beginning with `/` to display a JSON or YAML document and test API requests. Open `/scalar` in a browser and select an operation in the document. Scalar UI is loaded from a CDN and requires an internet connection. The security policy also restricts test requests to the same origin.
 
 ## Select an OpenAPI version and declare 3.2 features
 

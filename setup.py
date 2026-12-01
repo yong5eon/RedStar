@@ -75,6 +75,7 @@ setup(
 		'RedStar.Extensions': [
 			'Status.html',
 			'Swagger.html',
+			'Scalar.html',
 		],
 	},
 	classifiers=[

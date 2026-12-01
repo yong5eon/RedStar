@@ -12,6 +12,8 @@ Liquirizia.WSGI의 HTTP 시나리오를 단일 `RequestRunner`, `run(request)`, 
 
 Swagger 확장은 `spec_uri`에 `/`로 시작하는 동일 출처 경로를 필수로 지정하며, `SpecificationsJSON` 또는 `SpecificationsYAML` 확장 자동 탐색 없이 해당 주소의 OpenAPI 문서를 사용한다. 이 샘플은 `Swagger('/swagger/json', spec_uri='/api/doc/json', title='RedStar Sample for JSON')`와 `Swagger('/swagger/yaml', spec_uri='/api/doc/yaml', title='RedStar Sample for YAML')`을 등록한다. JSON과 YAML 명세는 각각 `/api/doc/json`, `/api/doc/yaml`에서 제공한다. 이전 `Specifications` 사용은 `SpecificationsJSON`으로 바꿔야 한다.
 
+`Scalar` 확장도 같은 방식으로 명세 경로를 지정한다. 샘플의 `/scalar/json`과 `/scalar/yaml`에서 각각 JSON과 YAML 명세를 확인하고 API 요청을 테스트할 수 있다. Scalar UI는 CDN에서 로드하므로 브라우저의 인터넷 연결이 필요하다.
+
 Status 확장도 `Status('/status', metrics_uri='/metrics')`처럼 동일 출처의 메트릭 URI를 필수로 지정하며, `Metrics`를 직접 참조하거나 자동 탐색하지 않는다. Status는 HTML만 제공하고 브라우저가 지정한 URI에 `Accept: application/json`으로 요청한다. Metrics는 해당 헤더가 있으면 JSON 스냅샷을, 그 외에는 기존 Prometheus 텍스트를 반환한다.
 
 RedStar를 설치했거나 개발용 import 경로가 연결된 환경에서 RedStar 프로젝트 디렉터리를 기준으로 실행한다.
@@ -47,12 +49,12 @@ RequestRunner 샘플은 [runners/](runners/) 디렉터리에 기능별로 모았
 | `Filters/ToJPEG`, 파일 등록 | [Sample.py](Sample.py) | `/thumbs/request/sample`은 JPG, `/thumbs/response/sample`은 응답 필터로 PNG 교체; `/favicon.ico`, `/css/sample.css`, `/` |
 | `Model.py` | [runners/Requests.py](runners/Requests.py) | 기존 JSON 결과 구조를 딕셔너리로 생성; 추가 스키마는 Content·ResponseSpecification으로 선언 |
 | `SampleHandler` 출력 | [Sample.py](Sample.py) | 표준 로깅과 서버 오류·연결 종료 로깅 사용 |
-| `RunGetDocument` | [Sample.py](Sample.py) | SpecificationsJSON·SpecificationsYAML 확장의 GET `/api/doc/json`, `/api/doc/yaml`에서 OpenAPI 3.1 제공 |
+| `RunGetDocument` | [Sample.py](Sample.py) | SpecificationsJSON·SpecificationsYAML 확장의 GET `/api/doc/json`, `/api/doc/yaml`에서 OpenAPI 3.2 제공 |
 | `scripts/DescriptionToFile` | [DescriptionToFile.py](scripts/DescriptionToFile.py) | 같은 Application의 OpenAPI 문서를 파일로 저장 |
 
 다음 항목은 이번 실행 샘플에 포함하지 않는다.
 
-- ReDoc 뷰어와 WSGI 전용 `DocumentHandler`: 이전하지 않았다. API 문서·실행 UI는 같은 Application의 Swagger 확장을 사용한다. OpenAPI JSON은 외부 문서 도구에서도 사용할 수 있다.
+- ReDoc 뷰어와 WSGI 전용 `DocumentHandler`: 이전하지 않았다. API 문서·실행 UI는 같은 Application의 Swagger 또는 Scalar 확장을 사용한다. OpenAPI JSON은 외부 문서 도구에서도 사용할 수 있다.
 
 기존 구현의 버그를 복제하지 않은 부분은 다음과 같다.
 
@@ -156,10 +158,12 @@ curl.exe -o sample.png http://127.0.0.1:8000/thumbs/response/sample
 | --- | --- |
 | `/metrics` | HTTP 요청·전송 완료 Metrics |
 | `/status` | Status: 실시간 지표 UI; `/metrics`의 JSON 스냅샷 조회 |
-| `/api/doc/json` | OpenAPI 3.1 JSON |
-| `/api/doc/yaml` | OpenAPI 3.1 YAML |
+| `/api/doc/json` | OpenAPI 3.2 JSON |
+| `/api/doc/yaml` | OpenAPI 3.2 YAML |
 | `/swagger/json` | JSON 명세를 사용하는 CDN 기반 Swagger UI·Try it out |
 | `/swagger/yaml` | YAML 명세를 사용하는 CDN 기반 Swagger UI·Try it out |
+| `/scalar/json` | JSON 명세를 사용하는 CDN 기반 Scalar API 문서 UI |
+| `/scalar/yaml` | YAML 명세를 사용하는 CDN 기반 Scalar API 문서 UI |
 | `/health` | Ping: 실행 상태 확인 |
 
 ```powershell

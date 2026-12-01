@@ -410,6 +410,13 @@ class SampleTests(TestCase):
 				self.assertEqual(status, 200, data)
 				self.assertIn(f'data-spec-url="{spec_uri}"'.encode(), data)
 				self.assertIn(f'<title>{title} Swagger UI</title>'.encode(), data)
+			for url, spec_uri in (
+				('/scalar/json', '/api/doc/json'),
+				('/scalar/yaml', '/api/doc/yaml'),
+			):
+				status, headers, data = self.call(address, 'GET', url)
+				self.assertEqual(status, 200, data)
+				self.assertIn(f'data-openapi-path="{spec_uri}"'.encode(), data)
 			self.assertEqual(self.call(address, 'GET', '/console')[0], 404)
 		return
 

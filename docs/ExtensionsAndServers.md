@@ -18,6 +18,7 @@
 | `SpecificationsJSON` | 라우트 선언에서 OpenAPI JSON 문서 제공 |
 | `SpecificationsYAML` | 같은 OpenAPI 문서를 YAML 형식으로 제공 |
 | `Swagger` | 지정한 OpenAPI 문서를 탐색할 UI 제공 |
+| `Scalar` | 지정한 OpenAPI 문서의 탐색 및 API 테스트 UI 제공 |
 | `File` | 정해진 파일 또는 리소스 응답 |
 | `FileSystem` | 파일 시스템을 통한 파일 응답 라우트 제공 |
 
@@ -31,6 +32,7 @@ from RedStar.Extensions import (
   SpecificationsJSON,
   SpecificationsYAML,
   Swagger,
+  Scalar,
 )
 
 
@@ -40,10 +42,13 @@ application = Application(exts=(
   SpecificationsJSON('/api/doc/json', title='Example API'),
   SpecificationsYAML('/api/doc/yaml', title='Example API'),
   Swagger('/swagger', spec_uri='/api/doc/json'),
+  Scalar('/scalar', spec_uri='/api/doc/yaml'),
 ))
 ```
 
 `SpecificationsJSON`과 `SpecificationsYAML`은 기본적으로 같은 OpenAPI 3.1 문서를 각각 `application/json`과 `application/yaml`로 제공합니다. `Swagger`는 지정한 `spec_uri`에서 문서를 가져오므로 그 경로에 두 확장 중 하나를 등록하세요. 기존 `Specifications` 사용은 `SpecificationsJSON`으로 바꾸거나 YAML 응답이 필요하면 `SpecificationsYAML`을 사용하세요. 명세의 정확도는 handler의 `summary`, `description`, `tags`, 입력 콘텐츠와 응답 정의에 달려 있습니다. 운영에서 상태·지표·문서 endpoint에 대한 접근을 제한해야 하는지 검토하세요.
+
+`Scalar`도 `/`로 시작하는 동일 출처의 `spec_uri`를 지정해 JSON 또는 YAML 문서를 표시하고 API 요청을 테스트합니다. 브라우저에서 `/scalar`를 열어 문서의 operation을 선택하세요. Scalar UI는 CDN에서 로드하므로 인터넷 연결이 필요하며, 보안 정책상 테스트 요청도 동일 출처로 제한됩니다.
 
 ## OpenAPI 버전 선택과 3.2 선언
 

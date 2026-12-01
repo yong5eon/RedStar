@@ -42,6 +42,7 @@ from RedStar.Extensions import (
 	SpecificationsJSON,
 	SpecificationsYAML,
 	Swagger,
+	Scalar,
 )
 from RedStar.Responses import ResponseFile
 from RedStar.Utils.FileSystemObject.Implements.FileSystem import (
@@ -257,6 +258,11 @@ def create_application(
 				spec_uri='/api/doc/json',
 				title='RedStar Sample for JSON',
 			),
+			Scalar(
+				'/scalar/json',
+				spec_uri='/api/doc/json',
+				title='RedStar Sample for JSON',
+			),
 			SpecificationsYAML(
 				'/api/doc/yaml',
 				title='RedStar HTTP Sample',
@@ -264,6 +270,11 @@ def create_application(
 			),
 			Swagger(
 				'/swagger/yaml',
+				spec_uri='/api/doc/yaml',
+				title='RedStar Sample for YAML',
+			),
+			Scalar(
+				'/scalar/yaml',
 				spec_uri='/api/doc/yaml',
 				title='RedStar Sample for YAML',
 			),
